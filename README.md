@@ -1,239 +1,207 @@
-[English](README.en.md) · **فارسی**
+**English** · [فارسی](README.fa.md)
 
-<div dir="rtl">
+# product-design-vault
 
-# اسکیل product-design-vault
+A Claude Code skill that organises the documentation of a product design project, in Persian, and keeps it tidy. The result is an Obsidian vault: a clear set of folders holding plain Markdown files, with a ready template for each kind of document.
 
-اسکیلی برای Claude Code که مستندات یک پروژهٔ طراحی محصول را به فارسی می‌چیند و مرتب نگه می‌دارد. خروجی‌اش یک ولت Obsidian است: چند پوشهٔ مرتب از فایل‌های Markdown، با قالب آماده برای هر سند.
+> The skill's instructions, templates and generated documents are in Persian and laid out right to left. A [Persian version of this guide](README.fa.md) is also available.
 
-- [به چه دردی می‌خورد؟](#problem)
-- [نصب](#install)
-- [شروع سریع](#start)
-- [چه ساخته می‌شود؟](#output)
-- [کار روزمره](#daily)
-- [چه کسی چه چیزی را عوض می‌کند؟](#ownership)
-- [قالب‌ها](#templates)
-- [گزینه‌های اسکریپت](#options)
-- [پرسش‌های رایج](#faq)
-- [منبع روش‌ها](#sources)
-- [مجوز](#license)
+- [What it is for](#what-it-is-for)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [What you get](#what-you-get)
+- [Everyday use](#everyday-use)
+- [Who may change what](#who-may-change-what)
+- [Templates](#templates)
+- [Script options](#script-options)
+- [FAQ](#faq)
+- [Where the methods come from](#where-the-methods-come-from)
+- [License](#license)
 
-<a id="problem"></a>
+## What it is for
 
-## به چه دردی می‌خورد؟
+Design documentation scatters quickly. Meeting notes sit in one place, benchmarks in another, and the reasons behind decisions live only in people's heads. AI agents add two problems: they don't know which document to start from, and they sometimes rewrite things they should have left alone.
 
-در پروژهٔ طراحی، سندها زود پخش می‌شوند: یادداشت جلسه یک جا، بنچمارک جای دیگر، و دلیل تصمیم‌ها فقط در حافظهٔ آدم‌ها. وقتی هوش مصنوعی هم وارد کار می‌شود، دو مشکل تازه پیدا می‌شود: نمی‌داند از کدام سند شروع کند، و گاهی چیزی را بازنویسی می‌کند که نباید دست می‌خورد.
+The skill does four jobs:
 
-این اسکیل چهار کار می‌کند:
+1. **Builds the vault.** Folders, a master index, a changelog, twenty document templates and a start page for each feature.
+2. **Files new sources.** It works out where a meeting note, client brief or benchmark belongs and which documents it affects, then asks before editing.
+3. **Keeps the vault current.** After each change it updates the index, the feature page and the changelog.
+4. **Helps with the design work.** It has a method and a template for defining problems, planning research, comparing options, finding missed states and testing with users.
 
-1. **ولت می‌سازد.** پوشه‌ها، فهرست اصلی، چنج‌لاگ، بیست قالب سند و یک صفحهٔ شروع برای هر فیچر.
-2. **منبع تازه را سر جایش می‌گذارد.** می‌گوید جلسه، سند کارفرما یا بنچمارک کجا می‌رود و کدام سندها را عوض می‌کند، و پیش از ویرایش تأیید می‌گیرد.
-3. **ولت را به‌روز نگه می‌دارد.** بعد از هر تغییر، فهرست، صفحهٔ فیچر و چنج‌لاگ را هم درست می‌کند.
-4. **در کار طراحی کمک می‌کند.** برای تعریف مسئله، پژوهش، مقایسهٔ راه‌حل‌ها، پیدا کردن حالت‌های جاافتاده و تست با کاربر روش و قالب دارد.
+**Who it suits:** a product designer or small team that writes in Persian, works with Claude Code and has several features on the go. It is too much for a single screen or a project that lasts a few days.
 
-**برای چه کسی است؟** طراح محصول یا تیم کوچکی که فارسی می‌نویسد، با Claude Code کار می‌کند و چند فیچر را هم‌زمان جلو می‌برد. برای یک صفحهٔ تکی یا پروژهٔ چندروزه زیادی است.
+## Install
 
-<a id="install"></a>
+Personal use is free, on the terms in the [license](#license) section. You need:
 
-## نصب
+- Claude Code
+- Node.js, for the scaffold script. The script has no other dependencies.
+- Obsidian, to follow the links between documents. The files are plain Markdown and open without it.
 
-استفادهٔ شخصی رایگان است و شرط‌هایش در بخش [مجوز](#license) آمده. این‌ها لازم است:
-
-- ابزار Claude Code
-- محیط Node.js برای اسکریپت ساخت. اسکریپت هیچ بستهٔ دیگری نمی‌خواهد.
-- برنامهٔ Obsidian برای دیدن لینک‌ها. فایل‌ها Markdown ساده‌اند و بدون آن هم باز می‌شوند.
-
-ریپو را در پوشهٔ اسکیل‌ها بگیر:
-
-</div>
+Clone the repository into your skills folder:
 
 ```bash
 git clone https://github.com/ahmadabba30/product-design-vault.git ~/.claude/skills/product-design-vault
 ```
 
-<div dir="rtl">
+If Claude Code is already open, start a new conversation so it picks up the skill.
 
-اگر Claude Code باز بود، یک گفت‌وگوی تازه شروع کن تا اسکیل را ببیند.
+## Quick start
 
-<a id="start"></a>
-
-## شروع سریع
-
-**۱. ولت را بساز.** در پوشهٔ پروژه به Claude Code بگو:
+**1. Build the vault.** In your project folder, tell Claude Code:
 
 > برای این پروژه ولت بساز
+>
+> *("Build a vault for this project")*
 
-چهار چیز می‌پرسد: اسم محصول، اسم انگلیسی پوشه، فهرست فیچرها و مالک تصمیم‌ها. اگر فیچرها هنوز معلوم نیستند، بعداً هم می‌شود اضافه‌شان کرد.
+It asks for four things: the product name, an English folder name, the list of features and who owns decisions. You can add features later if you don't know them yet.
 
-**۲. در Obsidian بازش کن.** پوشهٔ <code dir="ltr">01-wiki/&lt;Vault&gt;</code> را به‌عنوان ولت باز کن. در تنظیمات افزونهٔ Templates، پوشهٔ <code dir="ltr">templates</code> را انتخاب کن تا عنوان و تاریخ قالب‌ها خودکار پر شود.
+**2. Open it in Obsidian.** Open `01-wiki/<Vault>` as a vault. In the Templates plugin settings, choose the `templates` folder so that titles and dates fill in automatically.
 
-**۳. از صفحهٔ فیچر شروع کن.** هر فیچر یک صفحهٔ شروع دارد به اسم <code dir="ltr">MOC - &lt;فیچر&gt;</code>. جدول بالایش نشان می‌دهد کدام سند نوشته شده و کدام هنوز نه.
+**3. Start from the feature page.** Each feature has a start page named `MOC - <feature>` (MOC stands for Map of Content). The table at the top shows which documents exist and which are still missing.
 
-اگر می‌خواهی اسکریپت را خودت اجرا کنی، اول با <code dir="ltr">--dry-run</code> ببین چه می‌سازد:
-
-</div>
+To run the script yourself, use `--dry-run` first to see what it would create:
 
 ```bash
 node ~/.claude/skills/product-design-vault/scripts/scaffold.mjs --root . --product "فروشگاه نمونه" --vault Sample-Shop --features "cart=سبد خرید,checkout=پرداخت" --owner "مالک محصول" --project-folders --dry-run
 ```
 
-<div dir="rtl">
-
-<a id="output"></a>
-
-## چه ساخته می‌شود؟
-
-</div>
+## What you get
 
 ```
 01-wiki/<Vault>/
-  00-map/        فهرست اصلی، چنج‌لاگ، راهنمای اختصارها
-  01-shared/     چیزهایی که چند فیچر از آن استفاده می‌کنند
-                 تعریف‌ها، تصمیم‌ها (decisions)، جلسه‌ها (meetings)
-  02-features/   هر فیچر یک پوشه، با صفحهٔ شروع خودش
-  templates/     بیست قالب سند
-  _sources/      منبع خام، فقط‌خواندنی
-  assets/        تصویرها
-  99-archive/    سندهای جایگزین‌شده
-CLAUDE.md        قاعده‌ها برای Claude Code
-AGENTS.md        همان فایل، برای Codex
+  00-map/        master index, changelog, glossary of abbreviations
+  01-shared/     anything used by more than one feature:
+                 definitions, decisions, meetings
+  02-features/   one folder per feature, with its own start page
+  templates/     twenty document templates
+  _sources/      raw inputs, read-only
+  assets/        images
+  99-archive/    documents that have been replaced
+CLAUDE.md        rules for Claude Code
+AGENTS.md        the same file, for Codex
 ```
 
-<div dir="rtl">
+Inside a feature, documents are grouped by design stage. A stage folder is created only when its first document is written, so there are no empty folders.
 
-سندهای هر فیچر بر اساس مرحلهٔ طراحی جدا می‌شوند. پوشهٔ مرحله فقط وقتی ساخته می‌شود که اولین سندش نوشته شود، پس پوشهٔ خالی نداری.
-
-| پوشه | مرحله | چه چیزی در آن می‌آید |
-|---|---|---|
-| <code dir="ltr">01-empathize</code> | شناخت | پژوهش کاربری، بنچمارک |
-| <code dir="ltr">02-define</code> | تعریف | تعریف مسئله، PR-FAQ، سناریوهای رفتاری، PRD، سفر کاربری، نقد طرح |
-| <code dir="ltr">03-ideate</code> | ایده | مقایسهٔ گزینه‌ها، یوزرفلو، معماری اطلاعات |
-| <code dir="ltr">04-prototype</code> | طراحی | حالت‌های لبه‌ای، بازخورد طراحی، تحویل به توسعه |
-| <code dir="ltr">05-test</code> | آزمون | خودنقدی طراحی، تست با کاربر |
-
-با گزینهٔ <code dir="ltr">--project-folders</code> چهار پوشه هم بیرون ولت ساخته می‌شود: <code dir="ltr">02-sources</code> برای ورودی‌های بزرگ، <code dir="ltr">04-outputs</code> برای خروجی هر ایجنت، <code dir="ltr">05-skills</code> و <code dir="ltr">99-archive</code>.
-
-<a id="daily"></a>
-
-## کار روزمره
-
-| به Claude Code بگو | چه می‌کند |
+| Folder | What goes in it |
 |---|---|
-| «این یادداشت جلسه را به ولت اضافه کن» | متن خام را در <code dir="ltr">_sources</code> می‌گذارد، فهرست سندهایی را که عوض می‌شوند نشان می‌دهد و بعد از تأیید تو ویرایش می‌کند. |
-| «این بنچمارک مال سبد خرید است» | در پوشهٔ همان فیچر سند بنچمارک می‌سازد و در صفحهٔ فیچر ثبتش می‌کند. |
-| «برای پرداخت PRD بنویس» | با قالب PRD پیش‌نویس می‌سازد و هر جا داده نیست، خالی می‌گذارد. |
-| «این تصمیم را ثبت کن» | یک برگهٔ تصمیم (DDR) با شمارهٔ ثابت می‌سازد: چه تصمیمی، چرا، و چه چیزی رد شد. |
-| «این چند راه‌حل را مقایسه کن» | خوبی، بدی و هزینهٔ پشیمانی هر گزینه را می‌نویسد. نمره نمی‌دهد و به‌جای تو انتخاب نمی‌کند. |
-| «حالت‌های لبه‌ای این صفحه را دربیار» | صفحه را در موقعیت‌های غیرعادی بررسی می‌کند و می‌گوید کجا فکری نشده و کجا رفتار با سند نمی‌خواند. |
-| «این PRD را نقد کن» | فرض می‌کند کار شکست خورده و دلیل‌هایش را پیدا می‌کند. |
-| «یادداشت تست‌ها را جمع‌بندی کن» | مشاهده‌ها را از تفسیر جدا می‌کند و از آن‌ها یافته می‌سازد. |
-| «فیچر جست‌وجو را اضافه کن» | فقط صفحهٔ شروع همان فیچر را می‌سازد و به فایل‌های قبلی دست نمی‌زند. |
+| `01-empathize` | User research, benchmarks |
+| `02-define` | Problem definition, PR-FAQ, behaviour scenarios, PRD, experience map, premortem |
+| `03-ideate` | Option comparisons, user flows, information architecture |
+| `04-prototype` | Edge cases, design feedback, developer handoff |
+| `05-test` | Heuristic self-review, usability tests |
 
-<a id="ownership"></a>
+The `--project-folders` option also creates four folders outside the vault: `02-sources` for large inputs, `04-outputs` for each agent's output, `05-skills` and `99-archive`.
 
-## چه کسی چه چیزی را عوض می‌کند؟
+## Everyday use
 
-این جدول در <code dir="ltr">CLAUDE.md</code> پروژه هم نوشته می‌شود، تا هر ایجنتی که وارد پروژه شد همین قاعده‌ها را بخواند.
+You can ask in Persian or English. The documents are written in Persian.
 
-| چه چیزی | مالک | ایجنت چه اجازه‌ای دارد |
+| Tell Claude Code | What it does |
+|---|---|
+| "Add this meeting note to the vault" | Puts the raw text in `_sources`, lists the documents that would change, and edits them once you approve. |
+| "This benchmark is for the cart" | Creates a benchmark document in that feature's folder and records it on the feature page. |
+| "Write a PRD for checkout" | Drafts one from the PRD template and leaves gaps where there is no data. |
+| "Record this decision" | Creates a design decision record (DDR) with a permanent number: what was decided, why, and what was rejected. |
+| "Compare these solutions" | Writes what is good, what is bad and what it would cost to change your mind for each option. It gives no scores and does not choose for you. |
+| "Find the edge cases on this screen" | Checks the screen in unusual situations and reports what was never considered and where behaviour disagrees with the documents. |
+| "Critique this PRD" | Assumes the project has failed and looks for the reasons. |
+| "Summarise the test notes" | Separates observations from interpretation and turns them into findings. |
+| "Add a search feature" | Creates only that feature's start page and leaves existing files alone. |
+
+## Who may change what
+
+This table is also written into the project's `CLAUDE.md`, so every agent that joins the project reads the same rules.
+
+| What | Owner | What an agent may do |
 |---|---|---|
-| منبع خام | هیچ‌کس | فقط می‌خواند. اگر سندی با منبع خام نخواند، منبع خام درست است. |
-| تصمیم‌ها و یادداشت جلسه‌ها | آدم‌ها | ویرایش نمی‌کند. پیشنهادش را در چت می‌گوید. |
-| پژوهش، ایده و طراحی | مشترک | پیش‌نویس می‌کند، ولی پیش از نوشتن تأیید می‌گیرد. |
-| فهرست، چنج‌لاگ و لینک‌ها | ایجنت | بدون پرسیدن به‌روز نگه می‌دارد. |
+| Raw sources | Nobody | Read only. If a document disagrees with a raw source, the source is right. |
+| Decisions and meeting notes | People | No edits. It makes suggestions in chat. |
+| Research, ideas and design | Shared | Draft, but ask for approval before writing. |
+| Index, changelog and links | The agent | Keep them current without asking. |
 
-این‌ها دستور نوشتاری‌اند، نه قفل. ایجنت آن‌ها را می‌خواند و رعایت می‌کند، ولی چیزی جلوی ویرایش فایل را نمی‌گیرد. برای خیال راحت، ولت را در git نگه دار.
+These are written instructions, not locks. Agents read and follow them, but nothing stops a file from being edited. Keep the vault in git to be safe.
 
-<a id="templates"></a>
+## Templates
 
-## قالب‌ها
+| Stage | Template | File name | When to use it |
+|---|---|---|---|
+| Any | Feature page (MOC) | `T - MOC فیچر` | The start page of a feature: status, documents and gaps |
+| Any | Meeting | `T - جلسه` | Decisions, actions and open questions from a meeting |
+| Any | DDR | `T - DDR` | Recording a decision and the reason for it |
+| Empathize | Research plan | `T - طرح پژوهش` | Before talking to users |
+| Empathize | Research findings | `T - یافته‌های پژوهش` | After talking to users |
+| Empathize | Benchmark | `T - بنچمارک` | Studying similar products to answer a specific question |
+| Define | Problem definition | `T - تعریف مسئله` | Someone asked for a solution, but the problem is unclear |
+| Define | PR-FAQ | `T - PR-FAQ` | Writing the product's promise before building it |
+| Define | Behaviour scenarios | `T - سناریوهای رفتاری` | Making behaviour precise and testable |
+| Define | PRD | `T - PRD` | Listing requirements and the limits of the work |
+| Define | Experience map | `T - سفر کاربری` | Work that takes days and moves between people and tools |
+| Define | Premortem | `T - نقد طرح` | Finding reasons for failure before a document is approved |
+| Ideate | Option comparison | `T - مقایسهٔ گزینه‌ها` | There are several possible solutions |
+| Ideate | User flow | `T - یوزرفلو` | The path through one task, its decision points and ways back |
+| Prototype | Edge cases and errors | `T - حالت‌های لبه‌ای و خطا` | When things don't go smoothly: no data, a missed deadline, a failed save |
+| Prototype | Design feedback | `T - بازخورد طراحی` | A design review: what was asked and what changed |
+| Prototype | Developer handoff | `T - تحویل به توسعه` | Passing the design to engineering |
+| Test | Heuristic self-review | `T - خودنقدی طراحی` | Checking against Nielsen's ten heuristics before testing with users |
+| Test | Usability test plan | `T - طرح تست کاربر` | The questions, tasks and script for a test |
+| Test | Usability findings | `T - یافته‌های تست کاربر` | From observations to findings, and from findings to actions |
 
-| مرحله | قالب | کی به کار می‌آید؟ |
+Each method and its source is described, in Persian, in [reference/methods.md](reference/methods.md).
+
+The templates are copied into your own vault's `templates` folder, so change them there as you like.
+
+## Script options
+
+| Option | What it sets | Default |
 |---|---|---|
-| همه | MOC فیچر | صفحهٔ شروع هر فیچر: وضعیت، سندها و جاهای خالی |
-| همه | جلسه | تصمیم‌ها، کارها و سؤال‌های بی‌جواب جلسه |
-| همه | DDR | ثبت یک تصمیم و دلیلش |
-| شناخت | طرح پژوهش | پیش از گفت‌وگو با کاربر |
-| شناخت | یافته‌های پژوهش | بعد از گفت‌وگو با کاربر |
-| شناخت | بنچمارک | بررسی محصول‌های مشابه برای جواب یک سؤال مشخص |
-| تعریف | تعریف مسئله | وقتی راه‌حل خواسته‌اند ولی مشکل معلوم نیست |
-| تعریف | PR-FAQ | نوشتن وعدهٔ محصول پیش از ساختنش |
-| تعریف | سناریوهای رفتاری | دقیق و قابل تست کردن رفتار محصول |
-| تعریف | PRD | فهرست نیازمندی‌ها و مرز کار |
-| تعریف | سفر کاربری | کاری که چند روز طول می‌کشد و چند جا می‌چرخد |
-| تعریف | نقد طرح | پیدا کردن دلیل‌های شکست پیش از تأیید سند |
-| ایده | مقایسهٔ گزینه‌ها | وقتی چند راه‌حل داریم |
-| ایده | یوزرفلو | مسیر یک کار، دوراهی‌ها و راه برگشت |
-| طراحی | حالت‌های لبه‌ای و خطا | وقتی کار صاف پیش نمی‌رود: داده نیست، مهلت تمام شده، ذخیره نشده |
-| طراحی | بازخورد طراحی | جلسهٔ بازبینی: چه پرسیدیم و چه چیزی عوض شد |
-| طراحی | تحویل به توسعه | رساندن طرح به تیم فنی |
-| آزمون | خودنقدی طراحی | ارزیابی با ده اصل نیلسن، پیش از تست با کاربر |
-| آزمون | طرح تست کاربر | سؤال‌ها، کارها و متن جلسهٔ تست |
-| آزمون | یافته‌های تست کاربر | از مشاهده به یافته و از یافته به کار |
+| `--root` | Project folder | Current folder |
+| `--product` | Product name as it appears in documents | «محصول بدون نام» ("unnamed product") |
+| `--vault` | Vault folder name | Derived from the product name |
+| `--features` | Features as `slug=title`, separated by commas | None |
+| `--owner` | Who owns decisions | Empty |
+| `--agents` | Agents working in the project | `claude,codex` |
+| `--project-folders` | Creates the folders outside the vault | Off |
+| `--dry-run` | Shows what would be created and writes nothing | Off |
 
-توضیح هر روش و منبعش در [reference/methods.md](reference/methods.md) است.
+## FAQ
 
-قالب‌ها در پوشهٔ <code dir="ltr">templates</code> ولت خودت کپی می‌شوند. هر تغییری خواستی همان‌جا بده.
+**What if the project already has a vault or a `CLAUDE.md`?**
+The script never overwrites an existing file. It creates only what is missing and tells you at the end what to add by hand. The text of the rules is in `reference/claude-md-block.md`.
 
-<a id="options"></a>
+**Can the documents be in English?**
+No. The templates and rules exist only in Persian. Only the folder names are in English.
 
-## گزینه‌های اسکریپت
+**Does it work with Codex?**
+Codex reads the project rules from `AGENTS.md`, which links to `CLAUDE.md`. The skill itself is written for Claude Code and has not been tested in Codex.
 
-| گزینه | کارش | اگر ننویسی |
-|---|---|---|
-| <code dir="ltr">--root</code> | پوشهٔ پروژه | پوشهٔ جاری |
-| <code dir="ltr">--product</code> | اسم محصول، همان‌طور که در سندها می‌آید | «محصول بدون نام» |
-| <code dir="ltr">--vault</code> | اسم پوشهٔ ولت | از روی اسم محصول |
-| <code dir="ltr">--features</code> | فیچرها، به شکل <code dir="ltr">slug=عنوان</code> و جداشده با ویرگول انگلیسی | بدون فیچر |
-| <code dir="ltr">--owner</code> | مالک تصمیم‌ها | خالی |
-| <code dir="ltr">--agents</code> | ایجنت‌های پروژه | <code dir="ltr">claude,codex</code> |
-| <code dir="ltr">--project-folders</code> | ساخت پوشه‌های بیرون ولت | ساخته نمی‌شود |
-| <code dir="ltr">--dry-run</code> | فقط نشان می‌دهد چه می‌سازد | فایل‌ها ساخته می‌شوند |
+**Does it work on Windows?**
+The script has been tested on macOS with Node.js 24, not on Windows. Creating the `AGENTS.md` symlink may need extra permission there. With `--agents claude` that file is not created.
 
-<a id="faq"></a>
+**How do I update it?**
+Run `git pull` in the skill folder. Vaults you have already built do not change.
 
-## پرسش‌های رایج
+**What happens if I remove the skill?**
+Your vault stays as it is. It is only folders of Markdown files.
 
-**اگر پروژه از قبل ولت یا <code dir="ltr">CLAUDE.md</code> داشته باشد؟**
-اسکریپت هیچ فایل موجودی را بازنویسی نمی‌کند. فقط چیزهای نبوده را می‌سازد و آخر کار می‌گوید چه چیزی را باید دستی اضافه کنی. متن قاعده‌ها در <code dir="ltr">reference/claude-md-block.md</code> است.
+## Where the methods come from
 
-**می‌شود سندها انگلیسی باشند؟**
-قالب‌ها و قاعده‌ها فارسی‌اند و نسخهٔ انگلیسی ندارند. فقط اسم پوشه‌ها انگلیسی است.
+The template text was written for this skill. The methods come from public sources:
 
-**با Codex هم کار می‌کند؟**
-ابزار Codex قاعده‌های پروژه را از <code dir="ltr">AGENTS.md</code> می‌خواند که به <code dir="ltr">CLAUDE.md</code> وصل است. خود اسکیل برای Claude Code نوشته شده و در Codex امتحان نشده است.
+- Research and testing guidance from the [GOV.UK Service Manual](https://www.gov.uk/service-manual/user-research), used under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+- [Working Backwards](https://workingbackwards.com/) by Colin Bryar and Bill Carr for the PR-FAQ, and [Introducing BDD](https://dannorth.net/blog/introducing-bdd/) by Dan North for behaviour scenarios
+- [MADR](https://adr.github.io/madr/) and [Michael Nygard's article](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) for options and decisions
+- [Gary Klein's article](https://hbr.org/2007/09/performing-a-project-premortem) for the premortem
+- [Jakob Nielsen's ten heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) for the self-review
 
-**روی ویندوز چطور؟**
-اسکریپت روی macOS با نسخهٔ ۲۴ Node.js امتحان شده، نه روی ویندوز. ساختن سیم‌لینک <code dir="ltr">AGENTS.md</code> آنجا ممکن است دسترسی بخواهد. با <code dir="ltr">--agents claude</code> این فایل ساخته نمی‌شود.
+The full list is in [reference/methods.md](reference/methods.md).
 
-**چطور به‌روزش کنم؟**
-در پوشهٔ اسکیل <code dir="ltr">git pull</code> بزن. ولت‌هایی که قبلاً ساخته‌ای عوض نمی‌شوند.
+## License
 
-**اگر اسکیل را پاک کنم؟**
-ولت سر جایش می‌ماند، چون فقط چند پوشه فایل Markdown است.
+**You may** install and use the skill for your own projects, modify your own copy, and keep and share the vaults and documents you create with it.
 
-<a id="sources"></a>
+**You may not**, without written permission, republish the skill or its templates (free or paid), sell it, or publish a modified or translated version.
 
-## منبع روش‌ها
-
-متن قالب‌ها برای این اسکیل نوشته شده است. روش‌ها از منابع عمومی آمده‌اند:
-
-- راهنمای پژوهش و تست [GOV.UK Service Manual](https://www.gov.uk/service-manual/user-research)، با مجوز [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
-- کتاب [Working Backwards](https://workingbackwards.com/) برای PR-FAQ و مقالهٔ [Introducing BDD](https://dannorth.net/blog/introducing-bdd/) برای سناریوهای رفتاری
-- قالب [MADR](https://adr.github.io/madr/) و مقالهٔ [Michael Nygard](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) برای گزینه‌ها و تصمیم‌ها
-- مقالهٔ [Gary Klein](https://hbr.org/2007/09/performing-a-project-premortem) برای نقد طرح
-- ده اصل [Jakob Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) برای خودنقدی طراحی
-
-فهرست کامل در [reference/methods.md](reference/methods.md) است.
-
-<a id="license"></a>
-
-## مجوز
-
-**آزاد است:** نصب و استفاده برای پروژه‌های خودت، تغییر نسخهٔ خودت، و نگه داشتن و به اشتراک گذاشتن ولت و سندهایی که با آن می‌سازی.
-
-**بدون اجازهٔ کتبی ممنوع است:** بازنشر خود اسکیل یا قالب‌هایش (رایگان یا پولی)، فروش، و انتشار نسخهٔ تغییریافته یا ترجمه‌شده.
-
-برای گرفتن اجازه یک issue باز کن. متن اصلی مجوز در فایل [LICENSE](LICENSE) است.
-
-</div>
+To ask for permission, open an issue. The full text is in [LICENSE](LICENSE).
