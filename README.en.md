@@ -33,7 +33,7 @@ The skill does four jobs:
 
 ## Install
 
-Read the [license](#license) first. You need:
+Personal use is free, on the terms in the [license](#license) section. You need:
 
 - Claude Code
 - Node.js, for the scaffold script. The script has no other dependencies.
@@ -200,4 +200,8 @@ The full list is in [reference/methods.md](reference/methods.md).
 
 ## License
 
-All rights reserved. You may not redistribute, sell, or publish modified or translated versions without written permission. To ask for permission, open an issue. The full text is in [LICENSE](LICENSE).
+**You may** install and use the skill for your own projects, modify your own copy, and keep and share the vaults and documents you create with it.
+
+**You may not**, without written permission, republish the skill or its templates (free or paid), sell it, or publish a modified or translated version.
+
+To ask for permission, open an issue. The full text is in [LICENSE](LICENSE).

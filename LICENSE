@@ -1,14 +1,24 @@
-Copyright (c) 2026 ahmadabba30. All rights reserved.
+product-design-vault: Personal Use License
 
-No license is granted for this repository. Without prior written permission
-from the copyright holder, you may not:
+Copyright (c) 2026 ahmadabba30. All rights reserved, except as set out below.
 
-- redistribute, republish, or mirror this skill, in whole or in part;
-- sell or sublicense it, or include it in a product, template, or course;
-- publish modified versions or translations of it.
+YOU MAY, free of charge:
 
-Rights that GitHub's Terms of Service give to other GitHub users are not
-affected by this notice.
+- install and use this skill for your own projects;
+- modify your own private copy;
+- keep and share the vaults and documents you create with it, including the
+  template files that the script copies into a vault, as part of that project.
+
+YOU MAY NOT, without prior written permission from the copyright holder:
+
+- redistribute, republish, or mirror this skill or its templates, in whole or
+  in part, as a skill, template pack, or course, whether free or paid;
+- sell, rent, or sublicense it, or include it in another product;
+- publish a modified or translated version of it;
+- present it as your own work.
+
+Rights that GitHub's Terms of Service give to other GitHub users, such as
+viewing and forking a public repository on GitHub, are not affected.
 
 Ideas and guidance taken from third-party sources, including public sector
 information under the Open Government Licence v3.0, stay under their own
@@ -16,4 +26,6 @@ terms. They are listed in reference/methods.md.
 
 To ask for permission, open an issue in this repository.
 
-THE CONTENT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+THIS SKILL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING
+FROM ITS USE.
