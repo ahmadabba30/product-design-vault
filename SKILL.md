@@ -4,22 +4,26 @@ description: >-
   Scaffold and run a Persian Obsidian documentation vault for a product-design project —
   feature-first folders with design-thinking stages (empathize → define → ideate → prototype → test),
   MOC per feature, DDR decision records, PR-FAQ + behavior scenarios, templates, master index and changelog.
+  Also guides the design work inside that vault: problem definition, user research, experience maps, comparing options,
+  premortem, edge cases and errors, heuristic self-review, design feedback, usability tests and developer handoff.
   Use when the user says «ولت بساز», «ساختار مستندات», «ویکی پروژه», «design vault», «documentation scaffold»,
   when a new design project needs its folders, or when a new raw source (meeting, BDD, benchmark, recording)
-  must be filed into an existing vault.
+  must be filed into an existing vault. Also for «تعریف مسئله», «پژوهش کاربر», «سفر کاربر», «گزینه‌ها رو مقایسه کن»,
+  «طرح رو نقد کن», «حالت‌های لبه‌ای», «بازخوردها رو جمع کن», «تست کاربر» when the project has such a vault.
 ---
 
 # ولت مستندات طراحی
 
 این اسکیل یک ساختار مستندات می‌سازد و نگه می‌دارد: یک ولت Obsidian فارسی که **اول بر اساس فیچر** چیده شده و بعد بر اساس **مرحلهٔ طراحی**.
 
-سه کار دارد:
+چهار کار دارد:
 
 | کِی | چه کن |
 |---|---|
 | پروژهٔ تازه، ولت ندارد | بخش ۱ — ساخت ولت |
 | منبع تازه رسید (جلسه، سند کارفرما، بنچمارک، ضبط صفحه، فلوی تیم دیگر) | بخش ۲ — مسیردهی منبع |
 | سند تازه نوشته یا عوض شد | بخش ۳ — نگهداری |
+| کاری از طراحی مانده: مسئله، پژوهش، انتخاب، نقد یا تست | بخش ۴ — روش‌ها |
 
 > متن همهٔ سندها فارسیِ ساده است. پیش از نوشتن متن فارسی، اگر اسکیل `persian-writing` نصب است، آن را صدا بزن.
 
@@ -59,7 +63,7 @@ node ~/.claude/skills/design-vault/scripts/scaffold.mjs \
   00-map/        فهرست اصلی · چنج‌لاگ ولت · README نقشه ولت · راهنمای اختصارها
   01-shared/     02-define/ (روش کار) · decisions/ (_Index) · meetings/ (_Index)
   02-features/   <feature>/MOC - <عنوان>.md  ← فقط MOC، بدون پوشهٔ خالی
-  templates/     ۱۱ قالب سند + پروتکل افزودن منبع جدید
+  templates/     ۲۰ قالب سند + پروتکل افزودن منبع جدید
   _sources/      README (فقط‌خواندنی)
   assets/ · 99-archive/
 ```
@@ -87,11 +91,14 @@ node ~/.claude/skills/design-vault/scripts/scaffold.mjs \
 | یادداشت یا رونوشت جلسه | خام در `_sources/`، یادداشت در `01-shared/meetings/` | `T - جلسه` |
 | تصمیمی که در جلسه گرفته شد | `01-shared/decisions/DDR-NNN - <تصمیم>.md` | `T - DDR` |
 | بنچمارک رقیب، ضبط صفحهٔ محصول دیگر | فیچر مربوط `01-empathize/`، یا `01-shared/01-empathize/benchmarks/` اگر فرابخشی است | `T - بنچمارک` |
-| پژوهش کاربری | `02-features/<f>/01-empathize/` | `T - طرح پژوهش` · `T - یافته‌های پژوهش` |
+| پژوهش کاربری | متن گفت‌وگوها در `_sources/`، سند در `02-features/<f>/01-empathize/` | `T - طرح پژوهش` · `T - یافته‌های پژوهش` |
+| درخواستی که هنوز معلوم نیست مشکلش چیست | `02-features/<f>/02-define/` | `T - تعریف مسئله` |
 | تعریف فیچر و وعده‌اش | `02-features/<f>/02-define/` | `T - PR-FAQ` → `T - سناریوهای رفتاری` → `T - PRD` |
-| یوزرفلو، IA، ایده | `02-features/<f>/03-ideate/` | `T - یوزرفلو` |
-| UI Spec، وضعیت‌ها، حالت‌های لبه‌ای، تحویل | `02-features/<f>/04-prototype/` | `T - تحویل به توسعه` |
-| تست با کاربر، ارزیابی UX | `02-features/<f>/05-test/` | — |
+| سفر کاربری، نقد طرح | `02-features/<f>/02-define/` | `T - سفر کاربری` · `T - نقد طرح` |
+| یوزرفلو، IA، ایده، چند راه‌حل | `02-features/<f>/03-ideate/` | `T - یوزرفلو` · `T - مقایسهٔ گزینه‌ها` |
+| UI Spec، وضعیت‌ها، حالت‌های لبه‌ای، تحویل | `02-features/<f>/04-prototype/` | `T - حالت‌های لبه‌ای و خطا` · `T - تحویل به توسعه` |
+| نظرهای جلسهٔ بازبینی طرح | `02-features/<f>/04-prototype/` | `T - بازخورد طراحی` |
+| تست با کاربر، ارزیابی UX | ضبط و یادداشت خام در `_sources/`، سند در `02-features/<f>/05-test/` | `T - خودنقدی طراحی` · `T - طرح تست کاربر` · `T - یافته‌های تست کاربر` |
 | واژه‌های خود محصول | `01-shared/02-define/واژه‌نامه دامنه.md` | — |
 
 قاعدهٔ تفکیک: **هر چیزی که فقط به یک فیچر مربوط است، در پوشهٔ همان فیچر.** `01-shared/` فقط برای چیزی است که چند فیچر از آن استفاده می‌کنند. سند مشترک کپی نمی‌شود؛ به آن لینک داده می‌شود.
@@ -106,6 +113,18 @@ node ~/.claude/skills/design-vault/scripts/scaffold.mjs \
 2. **در MOC فیچرش ثبتش کن** و خانهٔ جدول پیشرفت را از ⬜ به 🟡 یا ✅ ببر.
 3. **یک ورودی در `00-map/چنج‌لاگ ولت.md` بنویس**، تازه‌ترین بالا: تاریخ · چه چیزی · چرا · کدام سندها لمس شدند.
 4. سندی که جایگزین شده **پاک نمی‌شود**: `status: superseded` و انتقال به `99-archive/`.
+
+---
+
+## ۴. روش‌ها
+
+هر قالب یک روش پشتش دارد. **پیش از نوشتن، بخش همان روش را در `reference/methods.md` بخوان.** جدول اول آن می‌گوید در هر موقعیت کدام قالب به کار می‌آید.
+
+سه چیز در همهٔ روش‌ها ثابت است:
+
+- عدد، نقل‌قول و رفتار کاربر ساخته نمی‌شود. جای خالی خالی می‌ماند.
+- ارزیابی ایجنت «تست با کاربر» نیست و این اسم را نمی‌گیرد.
+- تصمیم را آدم می‌گیرد. ایجنت گزینه‌ها را می‌چیند و پیشنهادش را در چت می‌گوید.
 
 ---
 
@@ -132,6 +151,7 @@ node ~/.claude/skills/design-vault/scripts/scaffold.mjs \
 
 - `reference/conventions.md` — نام‌گذاری فایل‌ها، فرانت‌متر، چرخهٔ `status`
 - `reference/workflow.md` — شش قدم افزودن منبع، چک تناقض، چرخهٔ عمر یک فیچر
+- `reference/methods.md` — چه وقت سراغ کدام روش برویم، ایجنت در هر کدام چه می‌کند، و منبع روش‌ها
 - `reference/project-layout.md` — پوشه‌های بیرون ولت و قاعدهٔ خروجی‌ها
 - `reference/claude-md-block.md` — بلوکی که در `CLAUDE.md` پروژه گذاشته می‌شود و Codex هم از راه `AGENTS.md` می‌خواند
-- `templates/docs/` — ۱۱ قالب سند که در ولت کپی می‌شوند
+- `templates/docs/` — ۲۰ قالب سند که در ولت کپی می‌شوند

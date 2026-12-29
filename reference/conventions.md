@@ -11,6 +11,15 @@
 | PR-FAQ | `PR-FAQ - <فیچر>` و نسخهٔ انگلیسی `PR-FAQ - <فیچر> (انگلیسی)` | `PR-FAQ - سبد خرید` |
 | سناریوهای رفتاری | `سناریوهای رفتاری - <فیچر>` | |
 | PRD | `PRD - <فیچر>` | |
+| تعریف مسئله | `تعریف مسئله - <موضوع>` | `تعریف مسئله - رها کردن سبد` |
+| پژوهش | `طرح پژوهش - <موضوع>` و `یافته‌های پژوهش - <موضوع>` | |
+| سفر کاربری | `سفر کاربری - <گروه کاربر>` | |
+| نقد طرح | `نقد طرح - <فیچر>` | |
+| مقایسهٔ گزینه‌ها | `مقایسهٔ گزینه‌ها - <سؤال>` | `مقایسهٔ گزینه‌ها - ویرایش سبد` |
+| حالت‌های لبه‌ای | `حالت‌های لبه‌ای و خطا - <فیچر>` | |
+| بازخورد | `بازخورد طراحی - <صفحه> - <تاریخ شمسی>` | |
+| خودنقدی | `خودنقدی طراحی - <صفحه>` | |
+| تست کاربر | `طرح تست کاربر - <موضوع>` و `یافته‌های تست کاربر - <موضوع>` | |
 | بنچمارک | `بنچمارک - <چیزی که بررسی شده>` | `بنچمارک - سبد خرید فروشگاه‌ها` |
 | جلسه | `<تاریخ شمسی> - <نوع جلسه> - <موضوع>` | `1404-02-10 - بازبینی طراحی - سبد خرید` |
 | فهرست | `_Index - <چه چیزی>` | `_Index - تصمیم‌های طراحی` |
@@ -50,7 +59,7 @@ direction: rtl
 
 ### مقدارهای `type`
 
-`index` · `changelog` · `moc` · `protocol` · `method` · `source-document` · `glossary` · `persona` · `benchmark` · `research-plan` · `research-findings` · `pr-faq` · `behavior-scenarios` · `prd` · `user-stories` · `user-flow` · `ddr` · `design-rules` · `design-audit` · `ui-spec` · `handoff` · `meeting` · `wbs`
+`index` · `changelog` · `moc` · `protocol` · `method` · `source-document` · `glossary` · `persona` · `benchmark` · `problem-frame` · `research-plan` · `research-findings` · `pr-faq` · `behavior-scenarios` · `prd` · `red-team` · `journey-map` · `option-comparison` · `user-stories` · `user-flow` · `edge-cases` · `design-feedback` · `ddr` · `design-rules` · `design-audit` · `ui-spec` · `handoff` · `usability-test-plan` · `usability-findings` · `meeting` · `wbs`
 
 ### چرخهٔ `status`
 
@@ -63,4 +72,4 @@ direction: rtl
 
 ### کدهای داخل سند
 
-`R-01` نیازمندی · `US-01` داستان کاربری · `P-01` پرسونا یا الگو · `F-01` یافتهٔ پژوهش. کد یک‌بار داده می‌شود و عوض نمی‌شود؛ سندهای دیگر به همان کد ارجاع می‌دهند.
+`R-01` نیازمندی · `US-01` داستان کاربری · `P-01` پرسونا یا الگو · `A-01` حدس ثابت‌نشده · `F-01` یافته · `C1` گفت‌وگو · `U1` شرکت‌کنندهٔ تست · `ER-01` متن خطا. کد یک‌بار داده می‌شود و عوض نمی‌شود؛ سندهای دیگر به همان کد ارجاع می‌دهند.
