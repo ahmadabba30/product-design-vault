@@ -1,5 +1,5 @@
 ---
-name: design-vault
+name: product-design-vault
 description: >-
   Scaffold and run a Persian Obsidian documentation vault for a product-design project —
   feature-first folders with design-thinking stages (empathize → define → ideate → prototype → test),
@@ -41,7 +41,7 @@ description: >-
 بعد اجرا کن:
 
 ```bash
-node ~/.claude/skills/design-vault/scripts/scaffold.mjs \
+node ~/.claude/skills/product-design-vault/scripts/scaffold.mjs \
   --root . \
   --product "<اسم محصول>" \
   --vault "<Vault-Folder>" \

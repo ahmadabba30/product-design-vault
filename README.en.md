@@ -1,6 +1,6 @@
 **English** · [فارسی](README.md)
 
-# design-vault
+# product-design-vault
 
 A Claude Code skill that organises the documentation of a product design project, in Persian, and keeps it tidy. The result is an Obsidian vault: a clear set of folders holding plain Markdown files, with a ready template for each kind of document.
 
@@ -42,7 +42,7 @@ Read the [license](#license) first. You need:
 Clone the repository into your skills folder:
 
 ```bash
-git clone https://github.com/ahmadabba30/design-vault.git ~/.claude/skills/design-vault
+git clone https://github.com/ahmadabba30/product-design-vault.git ~/.claude/skills/product-design-vault
 ```
 
 If Claude Code is already open, start a new conversation so it picks up the skill.
@@ -64,7 +64,7 @@ It asks for four things: the product name, an English folder name, the list of f
 To run the script yourself, use `--dry-run` first to see what it would create:
 
 ```bash
-node ~/.claude/skills/design-vault/scripts/scaffold.mjs --root . --product "فروشگاه نمونه" --vault Sample-Shop --features "cart=سبد خرید,checkout=پرداخت" --owner "مالک محصول" --project-folders --dry-run
+node ~/.claude/skills/product-design-vault/scripts/scaffold.mjs --root . --product "فروشگاه نمونه" --vault Sample-Shop --features "cart=سبد خرید,checkout=پرداخت" --owner "مالک محصول" --project-folders --dry-run
 ```
 
 ## What you get

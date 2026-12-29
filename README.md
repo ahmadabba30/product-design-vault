@@ -2,7 +2,7 @@
 
 <div dir="rtl">
 
-# اسکیل design-vault
+# اسکیل product-design-vault
 
 اسکیلی برای Claude Code که مستندات یک پروژهٔ طراحی محصول را به فارسی می‌چیند و مرتب نگه می‌دارد. خروجی‌اش یک ولت Obsidian است: چند پوشهٔ مرتب از فایل‌های Markdown، با قالب آماده برای هر سند.
 
@@ -48,7 +48,7 @@
 </div>
 
 ```bash
-git clone https://github.com/ahmadabba30/design-vault.git ~/.claude/skills/design-vault
+git clone https://github.com/ahmadabba30/product-design-vault.git ~/.claude/skills/product-design-vault
 ```
 
 <div dir="rtl">
@@ -74,7 +74,7 @@ git clone https://github.com/ahmadabba30/design-vault.git ~/.claude/skills/desig
 </div>
 
 ```bash
-node ~/.claude/skills/design-vault/scripts/scaffold.mjs --root . --product "فروشگاه نمونه" --vault Sample-Shop --features "cart=سبد خرید,checkout=پرداخت" --owner "مالک محصول" --project-folders --dry-run
+node ~/.claude/skills/product-design-vault/scripts/scaffold.mjs --root . --product "فروشگاه نمونه" --vault Sample-Shop --features "cart=سبد خرید,checkout=پرداخت" --owner "مالک محصول" --project-folders --dry-run
 ```
 
 <div dir="rtl">

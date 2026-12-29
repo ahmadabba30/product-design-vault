@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// design-vault — سازندهٔ ساختار ولت مستندات طراحی.
+// product-design-vault — سازندهٔ ساختار ولت مستندات طراحی.
 // استفاده:
 //   node scaffold.mjs --root <path> --product "<نام محصول>" --vault <folder-name> \
 //     --features "cart,checkout" [--owner "<مالک>"] [--agents "claude,codex"] \
