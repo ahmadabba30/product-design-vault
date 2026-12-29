@@ -116,7 +116,7 @@ for (const f of features) {
     .replaceAll('{{title}}', f.title)
     .replaceAll('{{date:YYYY-MM-DD}}', iso)
     .replace('title: "' + f.title + '"', `title: "${f.title} - نقشهٔ اسناد"`)
-    .replace('description: قالب هاب فیچر.', `description: صفحهٔ اول فیچر ${f.title}: همهٔ سندهای این فیچر، وضعیتشان و چیزهایی که هنوز نوشته نشده‌اند.`)
+    .replace('description: قالب هاب فیچر.', `description: "صفحهٔ اول فیچر ${f.title}: همهٔ سندهای این فیچر، وضعیتشان و چیزهایی که هنوز نوشته نشده‌اند."`)
     .replace('tags: [moc]', `tags: [moc, feature/${f.slug}]`)
     .replace('product: ""', `product: "${product}"`)
     .replace('feature: ""', `feature: "${f.slug}"`)
